@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Custom Scrollbar for the Categories */
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
