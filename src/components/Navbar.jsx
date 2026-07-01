@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Search, ShoppingCart, User, ChevronDown, Phone, Menu, X, Heart } from 'lucide-react';
 import { TOP_BAR_TEXT } from '../data/storeData';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -6,6 +7,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartClick, activeTab, setActiveTab }) {
   const [query, setQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  
+ 
+  const [showWomenMenu, setShowWomenMenu] = useState(false);
+  
+  const location = useLocation(); 
 
   const navLinks = ["Home", "Women", "Men", "Kids", "New Arrivals", "Best Seller", "All Products", "Contact Us"];
 
@@ -14,14 +20,26 @@ export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartCli
     setMobileMenuOpen(false);
   };
 
+  const isLinkActive = (link) => {
+    if (link === "Contact Us" && location.pathname === "/contact") return true;
+    if (link !== "Contact Us" && location.pathname === "/" && activeTab === link) return true;
+    return false;
+  };
+
+ 
+  const handleWomenMenuClick = (tabName) => {
+    setActiveTab(tabName);
+    setShowWomenMenu(false); 
+  };
+
   return (
     <>
       <header className="w-full bg-white relative z-40">
         <div className="bg-[#a83b5d] text-white text-[10px] sm:text-xs px-3 sm:px-6 py-2 flex justify-between items-center font-light">
           <div className="hidden sm:flex gap-4 cursor-pointer">
-            <span className="hover:underline">Women</span>
-            <span className="hover:underline">Men</span>
-            <span className="hover:underline">Kids</span>
+            <span className="hover:underline" onClick={() => setActiveTab("Women")}>Women</span>
+            <span className="hover:underline" onClick={() => setActiveTab("Men")}>Men</span>
+            <span className="hover:underline" onClick={() => setActiveTab("Kids")}>Kids</span>
           </div>
           <p className="truncate max-w-[220px] sm:max-w-xl text-center flex-1">
             {TOP_BAR_TEXT || "For styling assistance & customization"}
@@ -72,17 +90,27 @@ export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartCli
       <nav className="hidden lg:flex justify-center gap-10 py-3 text-[14px] font-semibold text-gray-800 sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm w-full">
         {navLinks.map((link) => (
           link === "Women" ? (
-            <div key={link} className="group cursor-pointer">
-              <button onClick={() => setActiveTab(link)} className={`flex items-center gap-1 hover:text-[#a83b5d] py-1 transition-colors cursor-pointer ${activeTab === link ? "text-[#a83b5d]" : ""}`}>
-                {link} <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-200" />
+            
+            <div 
+              key={link} 
+              className="cursor-pointer"
+              onMouseEnter={() => setShowWomenMenu(true)}
+              onMouseLeave={() => setShowWomenMenu(false)}
+            >
+              <button 
+                onClick={() => handleWomenMenuClick(link)} 
+                className={`flex items-center gap-1 hover:text-[#a83b5d] py-1 transition-colors cursor-pointer ${isLinkActive(link) ? "text-[#a83b5d]" : ""}`}
+              >
+                {link} <ChevronDown size={14} className={`${showWomenMenu ? "rotate-180" : ""} transition-transform duration-200`} />
               </button>
-              <div className="absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 rounded-b-xl cursor-default">
+              
+              <div className={`absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-10 transition-all duration-300 z-50 rounded-b-xl cursor-default ${showWomenMenu ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"}`}>
                 <div className="max-w-[1400px] mx-auto px-6 flex gap-32">
                   <div className="text-left w-64">
                     <h3 className="text-xs font-bold text-gray-900 mb-5 uppercase tracking-wider">Indian & Fusion Wear</h3>
                     <ul className="flex flex-col gap-3.5 text-[14px] text-gray-600 font-normal">
                       {["Dress Materials", "Ethnic Wear", "Gown", "Jackets", "Kurta Sets & Suits", "Kurtis", "Leggings", "Lehenga", "Skirts"].map(sub => (
-                        <li key={sub} onClick={() => setActiveTab(sub)} className="hover:text-[#a83b5d] cursor-pointer transition-colors">{sub}</li>
+                        <li key={sub} onClick={() => handleWomenMenuClick(sub)} className="hover:text-[#a83b5d] cursor-pointer transition-colors">{sub}</li>
                       ))}
                     </ul>
                   </div>
@@ -90,7 +118,7 @@ export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartCli
                     <h3 className="text-xs font-bold text-gray-900 mb-5 uppercase tracking-wider">Western Wear</h3>
                     <ul className="flex flex-col gap-3.5 text-[14px] text-gray-600 font-normal">
                       {["Dresses", "Jeans", "Tops", "Tshirts"].map(sub => (
-                        <li key={sub} onClick={() => setActiveTab(sub)} className="hover:text-[#a83b5d] cursor-pointer transition-colors">{sub}</li>
+                        <li key={sub} onClick={() => handleWomenMenuClick(sub)} className="hover:text-[#a83b5d] cursor-pointer transition-colors">{sub}</li>
                       ))}
                     </ul>
                   </div>
@@ -98,7 +126,7 @@ export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartCli
               </div>
             </div>
           ) : (
-            <button key={link} onClick={() => setActiveTab(link)} className={`hover:text-[#a83b5d] py-1 transition-colors cursor-pointer ${activeTab === link ? "text-[#a83b5d]" : ""}`}>
+            <button key={link} onClick={() => setActiveTab(link)} className={`hover:text-[#a83b5d] py-1 transition-colors cursor-pointer ${isLinkActive(link) ? "text-[#a83b5d]" : ""}`}>
               {link}
             </button>
           )
@@ -118,7 +146,7 @@ export default function Navbar({ cartCount, onSearch, onWishlistClick, onCartCli
               </div>
               <div className="flex-1 overflow-y-auto py-2">
                 {navLinks.map((link) => (
-                  <button key={link} onClick={() => handleMobileNavClick(link)} className={`w-full text-left px-6 py-4 border-b border-gray-50 font-medium cursor-pointer transition-colors ${activeTab === link ? "text-[#a83b5d] bg-rose-50/50" : "text-gray-700 hover:bg-gray-50"}`}>
+                  <button key={link} onClick={() => handleMobileNavClick(link)} className={`w-full text-left px-6 py-4 border-b border-gray-50 font-medium cursor-pointer transition-colors ${isLinkActive(link) ? "text-[#a83b5d] bg-rose-50/50" : "text-gray-700 hover:bg-gray-50"}`}>
                     {link}
                   </button>
                 ))}

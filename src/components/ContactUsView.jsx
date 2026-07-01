@@ -1,38 +1,76 @@
-import React from 'react';
-import { Home, Mail, MapPin, Headset } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Mail, MapPin, Headset } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+
+const headerVariant = { 
+  hidden: { opacity: 0, y: 30 }, 
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } 
+};
+const gridVariant = { 
+  hidden: { opacity: 0 }, 
+  visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.1 } } 
+};
+const itemVariant = { 
+  hidden: { opacity: 0, y: 40 }, 
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } } 
+};
 
 export default function ContactUsView({ onNavigate }) {
+ 
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      document.documentElement.style.scrollBehavior = 'smooth';
+    }, 50);
+  }, []);
+
   return (
-    <div className="w-full bg-white flex flex-col">
-      <div className="bg-gray-50 py-4 border-b border-gray-100">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <div 
-            className="flex items-center gap-2 text-sm text-gray-500 cursor-pointer w-fit hover:text-gray-800 transition-colors" 
-            onClick={() => onNavigate("Home")}
-          >
-            <Home size={16} /> <span>Home</span> <span className="text-gray-400">•</span> <span className="text-gray-900">Contact Us</span>
-          </div>
+    <div className="w-full bg-white flex flex-col overflow-hidden">
+      
+    
+      <div className="w-full bg-gray-50 border-b border-gray-100 py-3.5 sm:py-4">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 flex items-center text-sm text-gray-500">
+          <button onClick={() => onNavigate("Home")} className="hover:text-[#a83b5d] transition-colors cursor-pointer">
+            Home
+          </button>
+          <span className="mx-2 font-medium">&gt;</span>
+          <span className="text-gray-900">Contact Us</span>
         </div>
       </div>
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-12 md:py-16 text-center w-full">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 uppercase tracking-widest mb-2">
-          WE ARE HAPPY TO ASSIST YOU
-        </h2>
-        <p className="text-gray-500 text-sm md:text-base mb-12">
-          Here to help, anytime you need us.
-        </p>
+        <motion.div 
+          variants={headerVariant} 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true }}
+        >
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 uppercase tracking-widest mb-2">
+            WE ARE HAPPY TO ASSIST YOU
+          </h2>
+          <p className="text-gray-500 text-sm md:text-base mb-12">
+            Here to help, anytime you need us.
+          </p>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
-          <div className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
+        <motion.div 
+          variants={gridVariant} 
+          initial="hidden" 
+          whileInView="visible" 
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto"
+        >
+          <motion.div variants={itemVariant} className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
             <div className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center mb-6">
               <Mail size={20} className="text-gray-700" strokeWidth={1.5} />
             </div>
             <h4 className="font-bold text-gray-900 mb-2">Email</h4>
             <p className="text-sm text-gray-600">info@unionstylefashion.com</p>
-          </div>
+          </motion.div>
 
-          <div className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
+          <motion.div variants={itemVariant} className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
             <div className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center mb-6">
               <MapPin size={20} className="text-gray-700" strokeWidth={1.5} />
             </div>
@@ -40,28 +78,41 @@ export default function ContactUsView({ onNavigate }) {
             <p className="text-sm text-gray-600 leading-relaxed">
               B- 206 TRIDENT EMBASSY SEC - 1 GREATER NOIDA WEST PIN - 201306
             </p>
-          </div>
+          </motion.div>
 
-          <div className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
+          <motion.div variants={itemVariant} className="border border-gray-200 rounded-xl p-8 flex flex-col items-start text-left hover:shadow-md transition-shadow bg-white">
             <div className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center mb-6">
               <Headset size={20} className="text-gray-700" strokeWidth={1.5} />
             </div>
             <h4 className="font-bold text-gray-900 mb-2">Phone</h4>
             <p className="text-sm text-gray-600">+91-8840210470</p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       <div className="bg-[#1c1c1c] w-full py-16 md:py-24 relative mt-4 flex-1">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 relative z-10">
-          <div className="text-center mb-10">
+          <motion.div 
+            variants={headerVariant} 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white uppercase tracking-widest mb-3">
               CONTACT US
             </h2>
             <p className="text-gray-400 text-sm md:text-base">We'd love to hear from you!</p>
-          </div>
+          </motion.div>
 
-          <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-2xl">
+       
+          <motion.div 
+            variants={itemVariant} 
+            initial="hidden" 
+            whileInView="visible" 
+            viewport={{ once: true, margin: "-100px" }}
+            className="bg-white rounded-2xl p-6 sm:p-10 shadow-2xl"
+          >
             <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <input 
@@ -101,7 +152,7 @@ export default function ContactUsView({ onNavigate }) {
                 </button>
               </div>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

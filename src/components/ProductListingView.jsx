@@ -9,9 +9,11 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
   const [selectedBrands, setSelectedBrands] = useState(["Unionstyle"]);
   const [selectedCategories, setSelectedCategories] = useState([]);
 
+
   const filterCategories = [
     "Dress Materials", "Dresses", "Ethnic Wear", "Gown", 
-    "Indian & Fusion Wear", "Jackets", "Jeans", "Kids", "Men", "Women"
+    "Indian & Fusion Wear", "Jackets", "Jeans", "Kids", "Men", "Women", 
+    "Kurtis", "Kurta Sets & Suits", "Lehenga", "Skirts", "Leggings", "Tops", "Tshirts"
   ];
 
   const handleCategoryToggle = (cat) => {
@@ -32,8 +34,11 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
     } else if (activeTab === "Best Seller") {
       result = result.filter(p => p.section === "Best Seller");
     } else if (activeTab !== "All Products" && activeTab !== "Home") {
-      // Handles Mega Menu sub-categories like "Dresses"
-      result = result.filter(p => p.name.toLowerCase().includes(activeTab.toLowerCase()));
+      // PROPER FILTER: Checks the new subCategory array!
+      result = result.filter(p => 
+        (p.subCategory && p.subCategory.includes(activeTab)) ||
+        p.name.toLowerCase().includes(activeTab.toLowerCase())
+      );
     }
 
     // 2. Global Header Search OR Local Sidebar Search
@@ -46,7 +51,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
     if (selectedCategories.length > 0) {
       result = result.filter(p => 
         selectedCategories.includes(p.category) || 
-        selectedCategories.some(cat => p.name.toLowerCase().includes(cat.toLowerCase()))
+        (p.subCategory && p.subCategory.some(sub => selectedCategories.includes(sub)))
       );
     }
 
@@ -61,7 +66,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
       
       {/* Breadcrumbs */}
       <div className="flex items-center gap-2 text-sm text-gray-600 mb-8">
-        <Home size={16} /> <span className="mx-1">{'>'}</span> Product Listing
+        <Home size={16} /> <span className="mx-1">{'>'}</span> {activeTab === "Home" ? "Product Listing" : activeTab}
       </div>
 
       {/* Top Bar for Mobile Filters & Results */}
@@ -95,7 +100,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
             <h3 className="font-bold text-lg text-gray-900">Filters</h3>
             <button 
               onClick={() => { setSelectedCategories([]); setPriceRange({min: 1, max: 100000}); setLocalSearch(""); }} 
-              className="text-[#a83b5d] text-sm font-semibold hover:underline"
+              className="text-[#a83b5d] text-sm font-semibold hover:underline cursor-pointer"
             >
               Clear All
             </button>
@@ -114,14 +119,14 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
 
           <div className="mb-6">
             <h4 className="font-semibold text-gray-800 mb-3 text-sm">Categories</h4>
-            <div className="flex flex-col gap-3 max-h-60 overflow-y-auto">
-              {filterCategories.map(cat => (
+            <div className="flex flex-col gap-3 max-h-72 overflow-y-auto pr-2">
+              {filterCategories.sort().map(cat => (
                 <label key={cat} className="flex items-center gap-3 cursor-pointer group">
                   <input 
                     type="checkbox" 
                     checked={selectedCategories.includes(cat)}
                     onChange={() => handleCategoryToggle(cat)}
-                    className="w-4 h-4 rounded border-gray-300 text-[#a83b5d] focus:ring-[#a83b5d]"
+                    className="w-4 h-4 rounded border-gray-300 text-[#a83b5d] focus:ring-[#a83b5d] cursor-pointer"
                   />
                   <span className="text-sm text-gray-600 group-hover:text-black">{cat}</span>
                 </label>
@@ -136,7 +141,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
                 type="checkbox" 
                 checked={selectedBrands.includes("Unionstyle")}
                 onChange={() => setSelectedBrands(["Unionstyle"])}
-                className="w-4 h-4 rounded border-gray-300 text-[#a83b5d] focus:ring-[#a83b5d]"
+                className="w-4 h-4 rounded border-gray-300 text-[#a83b5d] focus:ring-[#a83b5d] cursor-pointer"
               />
               <span className="text-sm text-gray-600 group-hover:text-black">Unionstyle</span>
             </label>
@@ -158,7 +163,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
                 className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none" 
               />
             </div>
-            <button className="w-full bg-gray-900 text-white font-bold text-sm py-3 rounded hover:bg-black transition-colors">
+            <button className="w-full bg-gray-900 text-white font-bold text-sm py-3 rounded hover:bg-black transition-colors cursor-pointer">
               Apply Filter
             </button>
           </div>
@@ -191,7 +196,7 @@ export default function ProductListingView({ activeTab, searchQuery, onProductCl
                     </div>
                     <button 
                       onClick={() => onQuickAdd(prod)} 
-                      className="w-full py-2 bg-[#a83b5d] hover:bg-[#851835] text-white text-[11px] sm:text-xs tracking-wider uppercase font-bold rounded transition-colors"
+                      className="w-full py-2 bg-[#a83b5d] hover:bg-[#851835] text-white text-[11px] sm:text-xs tracking-wider uppercase font-bold rounded transition-colors cursor-pointer"
                     >
                       Quick Add
                     </button>

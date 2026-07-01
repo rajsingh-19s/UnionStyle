@@ -6,7 +6,7 @@ export default function CartView({ cart, updateCartItemQty, onRemoveItem, onCont
 
   return (
     <div className="max-w-[1300px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      {/* Breadcrumb */}
+  
       <div className="flex items-center gap-2 text-sm text-gray-500 mb-8 cursor-pointer w-fit hover:text-gray-800 transition-colors" onClick={onContinueShopping}>
         <Home size={16} /> <span>Home</span> <span className="text-gray-400">•</span> <span className="text-gray-900">Cart</span>
       </div>
@@ -16,7 +16,7 @@ export default function CartView({ cart, updateCartItemQty, onRemoveItem, onCont
       </h1>
 
       <div className="flex flex-col lg:flex-row gap-8">
-        {/* Left Side - Cart Items Table */}
+        
         <div className="flex-1">
           {cart.length === 0 ? (
             <div className="text-center py-16 bg-gray-50 rounded-xl border border-gray-100">
